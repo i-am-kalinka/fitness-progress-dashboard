@@ -66,3 +66,5 @@ export async function getFoodDetails(fdcId) {
 }
 const details = await getFoodDetails("1105314");
 console.table(details);
+
+// What if nutrients are missing?

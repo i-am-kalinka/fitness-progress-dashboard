@@ -1,2 +1,12 @@
 # Contains the API key
 config.js
+
+NOTES.md
+
+
+
+# Dependency directories
+node_modules/
+
+# Environment variables
+.env

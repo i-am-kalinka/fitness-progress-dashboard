@@ -1,4 +1,4 @@
-import { USDA_API_KEY } from "./config.js";
+import { USDA_API_KEY } from "./backend/src/config/config.js";
 
 
 async function searchFoods(foodName) {
@@ -103,3 +103,53 @@ export async function getFoodDetails(fdcId) {
 }
 const details = await getFoodDetails("1105314");
 console.table(details);
+
+/*
+app.get('/', async (request, response) => {
+    response.send(await ...);
+});
+*/
+
+// import express from "express";
+
+// const app = express();
+
+// app.get("/users", (req, res) => {
+//     res.json([
+//         { id: 1, name: "Alice" },
+//         { id: 2, name: "Bob" }
+//     ]);
+// });
+
+// app.listen(3000, () => {
+//     console.log("Server running on port 3000");
+// });
+
+
+/*
+
+app.post("/register", (req, res) => {
+  const { username, age } = req.body;
+
+  if (
+    typeof username !== "string" ||
+    username.trim().length < 3
+  ) {
+    return res.status(400).json({
+      error: "Invalid registration data"
+    });
+  }
+
+  if (!Number.isInteger(age) || age < 18) {
+    return res.status(400).json({
+      error: "Invalid registration data"
+    });
+  }
+
+  return res.status(201).json({
+    message: "Registration successful",
+    username: username
+  });
+});
+
+*/
