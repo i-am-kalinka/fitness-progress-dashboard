@@ -1,32 +1,39 @@
-const input = document.querySelector("#weightInput");
-const button = document.querySelector("#saveButton");
-const message = document.querySelector("#message");
+const form = document.getElementById("weightEntry");
+const input = document.getElementById("weightInput");
 
-button.addEventListener("click", async () => {
+// Submit also works when the user presses Enter
+form.addEventListener("submit", async (event) => {
+    // Prevent a page reload after form submission
+    event.preventDefault();
+
     const weight = Number(input.value);
 
+    // Same port as where the backend listens
+    const url = "http://localhost:3000/api/weights";
+
     try {
-        const response = await fetch("http://localhost:3000/api/weights", {
+        const response = await fetch(url, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({ weight })
         });
-
+        
         if (!response.ok) {
             throw new Error("Could not save weight");
         }
 
         const savedEntry = await response.json();
-
-        message.textContent = `Saved ${savedEntry.weightKg} kg!`;
+        
+        // Here temporary for trouble shooting
+        console.log(`The weight ${savedEntry.weightKg}kg was saved.`);
 
     } catch (err) {
         console.error(err);
-        message.textContent = "Something went wrong.";
     }
 
+    // First for verification, to be moved somewhere else later
     try {
         const response = await fetch("http://localhost:3000/api/weights");
 
@@ -39,6 +46,5 @@ button.addEventListener("click", async () => {
 
     } catch (err) {
         console.error(err);
-        message.textContent = "Something went wrong 2.";
     }
 });

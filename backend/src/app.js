@@ -35,15 +35,13 @@ const foods = [
 const workouts = [];
 
 
-// WEIGHT
+
+// WEIGHTS
 /*
-A user can:
-- input a weight, e.g. through an input field and a button.
-    - This adds 
-- Change 
-- View 
 - The user should be limited to one entry per day.
 */
+
+// Examples, use a backend later
 const weights = [
     { 
         // Perhaps no id needed since entries are limited to one per day
@@ -56,9 +54,12 @@ const weights = [
     }
 ];
 
+
+// Currently not necessary, probably needed later
 app.get("/api/weights", (req, res) => {
     return res.status(200).json(weights);
 });
+
 
 app.post("/api/weights", (req, res) => {
     const weight = req.body?.weight;
@@ -83,6 +84,8 @@ app.post("/api/weights", (req, res) => {
     return res.status(201).json(entry);
 });
 
+
+// To actually start the server: "node src/app.js"
 app.listen(3000, () => {
     console.log("Server running on port 3000");
 });
