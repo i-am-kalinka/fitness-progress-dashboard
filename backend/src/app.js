@@ -1,8 +1,10 @@
+// Configure application
+
 import express from "express";
 import cors from "cors";
 
 // Create an Express application object
-const app = express();
+export const app = express();
 
 // Allow cross-origin requests
 app.use( cors() );
@@ -85,7 +87,3 @@ app.post("/api/weights", (req, res) => {
 });
 
 
-// To actually start the server: "node src/app.js"
-app.listen(3000, () => {
-    console.log("Server running on port 3000");
-});
