@@ -1,0 +1,20 @@
+[
+  {
+    "description": "Bananas, ripe and slightly ripe, raw",
+    "fdcId": 1105314,
+    "energy": 97,
+    "protein": 0.74,
+    "carbohydrates": 23,
+    "fat": 0.29,
+    "fibre": 1.7
+  },
+  {
+    "description": "Apples, honeycrisp, with skin, raw",
+    "fdcId": 1750343,
+    "energy": 54.033225,
+    "protein": 0.1015625,
+    "carbohydrates": 14.6819375,
+    "fat": 0.1,
+    "fibre": 1.721
+  }
+]
