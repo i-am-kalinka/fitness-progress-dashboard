@@ -109,12 +109,13 @@ export async function getFoodDetails(fdcId) {
     ));
 
     const selectedInfo = {
+        name: "banana",
         description: description,
         fdcId: fdcId,
         energy: energyEntry.amount,
         protein: protein.amount,
         carbohydrates: carbohydrates.amount,
-        fat: fat.amount,
+        fats: fat.amount,
         fibre: fibre.amount
     };
 

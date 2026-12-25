@@ -88,6 +88,52 @@ app.get("/api/foods/:id", (req, res) => {
 });
 
 
+const calorieEntries = [
+    {
+        calorieAmount: 135,
+        createdAt: "2026-11-28T08:00:00.000Z"
+    }
+];
+
+const dailyTotals = [
+    {
+        day: 1,
+        amount: 0
+    }
+]
+
+app.post("/api/calories", (req, res) => {
+    const calories = req.body?.calories;
+
+    if (
+        typeof calories !== "number" ||
+        !Number.isFinite(calories)
+    ) {
+        return res.status(400).json({
+            error: "Invalid calorie amount"
+        });
+    }
+    
+    // Since it is an array of objects, I need to find the correct object first
+    // Maybe create a separate route where the id or day is given
+    dailyTotals[0].amount = dailyTotals[0].amount + calories;
+
+    const entry = {
+        calorieAmount: calories,
+        createdAt: new Date().toISOString()
+    };
+
+    calorieEntries.push(entry);
+
+    return res.status(201).json(entry);
+});
+
+app.get("/api/calories", (req, res) => {
+    return res.status(200).json(dailyTotals[0]);
+});
+
+
+
 
 // WORKOUTS
 /*

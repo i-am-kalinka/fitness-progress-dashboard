@@ -25,42 +25,107 @@ try {
 
 
 // Calorie Calculator
-/*
-- Input1 field for kcalPer100g.
-- Input2 field for grammsUsed.
-- Button1 for showing the result.
-- Button2 for adding the result to the daily calories.
-- Layout: BOX( INPUT1 | INPUT2 | BUTTON1 | RESULT | BUTTON2 )
 
-- Instead of the calculation button, add a live-preview.
-*/
+
+// Frontend Display
 
 const kcalInput = document.getElementById("kcalInput");
 const gramsInput = document.getElementById("gramsInput");
 const calorieResult = document.getElementById("calorieResult");
 
+function calculateCalories(kcalPer100g, grams) {
+    return (kcalPer100g * grams) / 100;
+}
+
 function updatePreview() {
     const kcal = Number(kcalInput.value);
-    const grams = Number(gramsInput.value);  // returns NaN for e.g. words
+    const grams = Number(gramsInput.value);  // Returns NaN for e.g. words
 
     if (
         kcalInput.value === "" ||
         gramsInput.value === "" ||
-        !Number.isFinite(kcal) ||  // is false for NaN, -Inf, and +Inf
+        !Number.isFinite(kcal) ||  // Is false for NaN, -Inf, and +Inf
         !Number.isFinite(grams) ||
         kcal < 0 ||
         grams <= 0
     ) {
         calorieResult.textContent = "--";
-        return;   // early return
+        return;   // Early return
     }
 
-    const result = (kcal * grams) / 100;
-    calorieResult.textContent = result.toFixed(2);  // toFixed() returns a string
+    const result = calculateCalories(kcal, grams);
+    calorieResult.textContent = result.toFixed(2);  // Returns a string
 }
 
 kcalInput.addEventListener("input", updatePreview);
 gramsInput.addEventListener("input", updatePreview);
+
+
+const totalCalories = document.getElementById("totalCalories");
+
+
+// Backend Communication
+
+const addButton = document.getElementById("addButton");
+
+addButton.addEventListener("click", async () => {
+    const calories = calculateCalories(
+        Number(kcalInput.value),
+        Number(gramsInput.value)
+    )
+
+    const url = "http://localhost:3000/api/calories";
+
+    try {
+        const response = await fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ calories })
+        });
+        
+        if (!response.ok) {
+            throw new Error("Could not save calories");
+        }
+
+        const savedEntry = await response.json();
+        
+        // Here temporary for trouble shooting
+        console.log(`The ${savedEntry.calorieAmount} calories were saved.`);
+
+
+        // Move this out of the POST request
+        // I will also need it when the page is initially loaded
+        try {
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Could not fetch food details");
+            }
+
+            const total = await response.json();
+            totalCalories.textContent = total.amount;
+
+        } catch (err) {
+            console.error(err);
+        }
+
+    } catch (err) {
+        console.error(err);
+    }
+});
+
+// Maybe store the entries of a day together in an array
+    // Instead of storing the total separetely
+// This way I could calculate it from the saved entries
+// Benefit: better data consistency 
+// .reduce() to sum the calorieAmount property of every object in calorieEntries
+
+
+
+
+
 
 
 /*

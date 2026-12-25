@@ -8,6 +8,7 @@ import {
 // "node --env-file=.env src/scripts/importFoods.js"
 // Or, just:
 // npm run import:foods
+
 // For debugging:
 console.log("Import script started!");
 
