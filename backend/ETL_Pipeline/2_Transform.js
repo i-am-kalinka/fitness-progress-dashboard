@@ -76,7 +76,7 @@ export async function getFoodDetails(fdcId) {
 
 
 // (3) Retrieve chosen information based on a fdcId
-const foodIdentifier = 1105314;
+const foodIdentifier = 1750343;
 
 /*
 node --env-file=.env ETL_Pipeline/2_Transform.js

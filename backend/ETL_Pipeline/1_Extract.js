@@ -33,7 +33,7 @@ async function searchFoods(foodName) {
 
 // (1) Search for all entries of a given food
 // (2) Then, choose one entry manually
-const foodName = "banana";
+const foodName = "apple";
 
 /*
 node --env-file=.env ETL_Pipeline/1_Extract.js

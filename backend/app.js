@@ -1,7 +1,10 @@
 import express from "express";
+import cors from "cors";
 import pool from "./db.js";
 
 const app = express();
+
+app.use(cors());
 
 app.use(express.json());
 
@@ -22,16 +25,19 @@ app.get("/food_entries", async (req, res) => {
 });
 
 
-/*
-{
-    "food_id": 7
-    "amount_grams": 150
-}
-*/
+
 
 import { isPositiveInteger } from "./inputValidation.js";
 
 app.post("/food_entries", async (req, res) => {
+
+    /*
+    request body example:
+    {
+        "food_id": 7
+        "amount_grams": 150
+    }
+    */
 
     const foodId = req.body?.food_id;
     const amountInGrams = req.body?.amount_grams;
@@ -68,6 +74,30 @@ app.post("/food_entries", async (req, res) => {
     }
 });
 
+
+// 
+app.get("/api/wholeFoods", async (req, res) => {
+    const searchTerm = req.query.keyword;
+
+    try {
+        const result = await pool.query(`
+            SELECT id, name, energy_per_100g
+            FROM foods
+            WHERE name ILIKE $1
+        `, [`%${searchTerm}%`]);
+    
+        return res.status(200).json(result.rows);
+
+    } catch(err) {
+        console.log(err);
+
+        return res.status(500).json({ 
+            error: "Internal server error"
+        });
+    }
+});
+
+
 app.listen(3000, () => {
     console.log("Server running on port 3000");
 });
@@ -75,3 +105,10 @@ app.listen(3000, () => {
 /*
 node --env-file=.env app.js
 */
+
+
+app.get("/experiment", (req, res) => {
+    console.log(req.query);
+
+    res.status(200).json(req.query);
+});

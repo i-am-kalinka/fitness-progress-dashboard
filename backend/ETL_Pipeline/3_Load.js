@@ -63,8 +63,8 @@ async function addToDatabase(fdcId, name) {
 
 // (4) Provide the name to be displayed later
 // (5) Persist the addition to the database
-const fdcId = 1105314;
-const name = "Banana";
+const fdcId = 1750343;
+const name = "Apple";
 
 /*
 node --env-file=.env ETL_Pipeline/3_Load.js
