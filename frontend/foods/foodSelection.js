@@ -87,6 +87,8 @@ form.addEventListener("submit", async (event) => {
                 dialog.showModal();
 
                 // Could make a function and pass the food Object as parameters
+                const foodName = document.getElementById("foodName");
+                const foodEnergy = document.getElementById("foodEnergy");
                 // foodName.textContent = food.name;
                 // foodEnergy.textContent = `${food.energy_per_100g} kcal / 100g`;
 
@@ -108,8 +110,6 @@ closeButton.addEventListener("click", () => {
     dialog.close();
 });
 
-const foodName = document.getElementById("foodName");
-const foodEnergy = document.getElementById("foodEnergy");
 
 /*
 After a food is selected through a click on its button:
