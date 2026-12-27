@@ -50,25 +50,84 @@ form.addEventListener("submit", async (event) => {
 
         const searchResults = await response.json();
 
-        if (searchResults.length === 0) {
-            console.log("No matching foods :/");
-        }
         console.log(searchResults);
 
 
+        
+        // Create list
         const resultsList = document.getElementById("searchResults");
-        const item = document.createElement("li");
-        item.textContent = searchResults[0].name;
-        resultsList.appendChild(item);
 
-        const button = document.createElement("button");
-        button.textContent = "Example";
-        button.addEventListener("click", () => {
-            console.log("Button clicked");
-        });
+        // Reset previous list
+        resultsList.replaceChildren();
+
+        if (
+            searchResults.length === 0
+        ) {
+            const item = document.createElement("li");
+            item.textContent = "No matching foods!";
+            resultsList.appendChild(item);
+        }
+
+        // Build list
+        for (const result of searchResults) {
+
+            const item = document.createElement("li");
+            item.textContent = result.name;
+            resultsList.appendChild(item);
+
+            const openButton = document.createElement("button");
+            openButton.textContent = "Select";
+            openButton.addEventListener("click", () => {
+
+                // Access the object through a closure
+                console.log(result.id);
+                console.log(result.name);
+
+                // Open a modal dialog
+                dialog.showModal();
+
+                // Could make a function and pass the food Object as parameters
+                // foodName.textContent = food.name;
+                // foodEnergy.textContent = `${food.energy_per_100g} kcal / 100g`;
 
 
+
+            });
+            item.appendChild(openButton);
+        }
     } catch (err) {
         console.error(err);
     }
 });
+
+const dialog = document.getElementById("gramAmountInput");
+
+const closeButton = document.getElementById("closeButton");
+
+closeButton.addEventListener("click", () => {
+    dialog.close();
+});
+
+const foodName = document.getElementById("foodName");
+const foodEnergy = document.getElementById("foodEnergy");
+
+/*
+After a food is selected through a click on its button:
+
+- A modal dialog for the gram amount input
+    - Multiple foods cannot be selected simultaneously
+        - If A is selcted, then B, the field of A disappears
+    - A dialog is a small pop-up, focuses the users attention
+        - Should show the nutritional values for 100g and live update upon change
+        - Closing it without sibmission, resets the entry
+- Info to be retained in JS:
+    - One GET request upon food selection
+        - Maybe not needed since we fetched the data through the search
+    - Doing the calculations using the retrived data
+- Not sure if dynamic creation or hiding/unhiding is better here
+    - Probably hising/unhiding since only one element is concerned at a time
+        - Actually, a modal can handle that
+- After successful submission, do a POST request to food_entries
+    - Should the BE do the calculation?
+
+*/
