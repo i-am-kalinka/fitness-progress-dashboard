@@ -99,6 +99,8 @@ form.addEventListener("submit", async (event) => {
             openButton.textContent = "Select";
             openButton.addEventListener("click", () => {
 
+                quantity.value = "100"; // yoo
+
                 selectedFood = result;
                 console.log(selectedFood);
 
@@ -124,22 +126,18 @@ form.addEventListener("submit", async (event) => {
 
 function validateInput(amount) {
     return (
-        quantity.value !== "" &&
         Number.isFinite(amount) &&
         amount > 0
     );
 }
 
-// let grams = null;
-let grams = Number(quantity.value);
+let grams = null;
 
 function updatePreview() {
-    // grams = Number(quantity.value);
+    grams = Number(quantity.value);
     console.log(`Currently: ${grams}`);
     if (
-        quantity.value === "" ||
-        !Number.isFinite(grams) ||
-        grams <= 0
+        !validateInput(grams)
     ) {
         foodEnergy.textContent = "--";
         return;
@@ -156,9 +154,7 @@ confirmButton.addEventListener("click", async () => {
     const url = new URL("http://localhost:3000/api/foodEntries");
 
     if (
-        grams === "" ||
-        !Number.isFinite(grams) ||
-        grams <= 0
+        !validateInput(grams)
     ) {
         console.log("This input is not accepted!");
         return;
@@ -182,7 +178,8 @@ confirmButton.addEventListener("click", async () => {
         console.log(selectedFood.id, grams);
 
         dialog.close();  // Add a small delay?
-        quantity.value = "100";
+        // quantity.value = "100";
+        // grams = 100;
 
         // Message of success?
 
@@ -193,29 +190,7 @@ confirmButton.addEventListener("click", async () => {
 
 const closeButton = document.getElementById("closeButton");
 closeButton.addEventListener("click", () => {
-    quantity.value = "100";
+    // quantity.value = "100";
+    // grams = 100;
     dialog.close();
 });
-
-
-
-/*
-After a food is selected through a click on its button:
-
-- A modal dialog for the gram amount input
-    - Multiple foods cannot be selected simultaneously
-        - If A is selcted, then B, the field of A disappears
-    - A dialog is a small pop-up, focuses the users attention
-        - Should show the nutritional values for 100g and live update upon change
-        - Closing it without sibmission, resets the entry
-- Info to be retained in JS:
-    - One GET request upon food selection
-        - Maybe not needed since we fetched the data through the search
-    - Doing the calculations using the retrived data
-- Not sure if dynamic creation or hiding/unhiding is better here
-    - Probably hising/unhiding since only one element is concerned at a time
-        - Actually, a modal can handle that
-- After successful submission, do a POST request to food_entries
-    - Should the BE do the calculation?
-
-*/
