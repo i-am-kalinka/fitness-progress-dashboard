@@ -8,6 +8,13 @@ app.use(cors());
 
 app.use(express.json());
 
+
+app.use((req, res, next) => {
+    console.log("Incoming request:", req.method, req.url);
+    next();
+});
+
+
 app.get("/food_entries", async (req, res) => {
     try {
         const result = await pool.query(`
@@ -29,13 +36,16 @@ app.get("/food_entries", async (req, res) => {
 
 import { isPositiveInteger } from "./inputValidation.js";
 
-app.post("/food_entries", async (req, res) => {
+app.post("/api/foodEntries", async (req, res) => {
+
+    console.log("POST route reached");
+    console.log("Request body:", req.body);
 
     /*
     request body example:
     {
-        "food_id": 7
-        "amount_grams": 150
+        "foodId": 7
+        "amountGrams": 150
     }
     */
 
@@ -96,6 +106,7 @@ app.get("/api/wholeFoods", async (req, res) => {
         });
     }
 });
+
 
 
 app.listen(3000, () => {

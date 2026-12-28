@@ -25,8 +25,27 @@ Case B:
     (2)
 */
 
+let selectedFood = null;
+const dialog = document.getElementById("gramAmountInput");
+
+const foodName = document.getElementById("foodName");
+const foodEnergy = document.getElementById("foodEnergy");
+
+
 const form = document.getElementById("foodSearch");
 const input = document.getElementById("searchInput");
+
+const quantity = document.getElementById("quantity");
+quantity.addEventListener("input", () => {
+    updatePreview();
+});
+
+
+// Shared state & DOM references
+// ...
+
+
+
 
 // Submit also works when the user presses Enter
 form.addEventListener("submit", async (event) => {
@@ -67,6 +86,7 @@ form.addEventListener("submit", async (event) => {
             item.textContent = "No matching foods!";
             resultsList.appendChild(item);
         }
+    
 
         // Build list
         for (const result of searchResults) {
@@ -79,36 +99,104 @@ form.addEventListener("submit", async (event) => {
             openButton.textContent = "Select";
             openButton.addEventListener("click", () => {
 
+                selectedFood = result;
+                console.log(selectedFood);
+
+                foodName.textContent = result.name;
+                foodEnergy.textContent = result.energy_per_100g;
+                updatePreview();
+
                 // Access the object through a closure
                 console.log(result.id);
                 console.log(result.name);
 
                 // Open a modal dialog
                 dialog.showModal();
-
-                // Could make a function and pass the food Object as parameters
-                const foodName = document.getElementById("foodName");
-                const foodEnergy = document.getElementById("foodEnergy");
-                // foodName.textContent = food.name;
-                // foodEnergy.textContent = `${food.energy_per_100g} kcal / 100g`;
-
-
-
             });
             item.appendChild(openButton);
         }
+
     } catch (err) {
         console.error(err);
     }
 });
 
-const dialog = document.getElementById("gramAmountInput");
+
+function validateInput(amount) {
+    return (
+        quantity.value !== "" &&
+        Number.isFinite(amount) &&
+        amount > 0
+    );
+}
+
+// let grams = null;
+let grams = Number(quantity.value);
+
+function updatePreview() {
+    // grams = Number(quantity.value);
+    console.log(`Currently: ${grams}`);
+    if (
+        quantity.value === "" ||
+        !Number.isFinite(grams) ||
+        grams <= 0
+    ) {
+        foodEnergy.textContent = "--";
+        return;
+    }
+    const product = (selectedFood.energy_per_100g * grams) / 100;
+    const productRounded = product.toFixed(2);
+    foodEnergy.textContent = `Total: ${productRounded} kcal`;
+}
+
+
+// Turn this into a form later, maybe
+const confirmButton = document.getElementById("confirmButton");
+confirmButton.addEventListener("click", async () => {
+    const url = new URL("http://localhost:3000/api/foodEntries");
+
+    if (
+        grams === "" ||
+        !Number.isFinite(grams) ||
+        grams <= 0
+    ) {
+        console.log("This input is not accepted!");
+        return;
+    }
+
+    try {
+        // const response = await fetch(url, {
+        //     method: "POST",
+        //     headers: {
+        //         "Content-Type": "application/json"
+        //     },
+        //     body: JSON.stringify({
+        //         "food_id": selectedFood.id,
+        //         "amount_grams": grams
+        //     })
+        // });
+        // console.log(response);
+        // if (!response.ok) {
+        //     throw new Error("Could not send foods");
+        // }
+        console.log(selectedFood.id, grams);
+
+        dialog.close();  // Add a small delay?
+        quantity.value = "100";
+
+        // Message of success?
+
+    } catch(err) {
+        console.log(err);
+    }
+});
 
 const closeButton = document.getElementById("closeButton");
-
 closeButton.addEventListener("click", () => {
+    quantity.value = "100";
     dialog.close();
 });
+
 
 
 /*
