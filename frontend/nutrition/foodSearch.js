@@ -1,3 +1,5 @@
+import { calculateCalories } from "./nutritionUtils.js";
+
 // Shared state & DOM references
 let selectedFood = null;
 
@@ -28,9 +30,9 @@ function updatePreview() {
         foodEnergy.textContent = "--";
         return;
     }
-    const product = (selectedFood.energy_per_100g * grams) / 100;
-    const productRounded = product.toFixed(2);
-    foodEnergy.textContent = `Total: ${productRounded} kcal`;
+
+    const product = calculateCalories(selectedFood.energy_per_100g, grams);
+    foodEnergy.textContent = `Total: ${product} kcal`;
 }
 
 quantity.addEventListener("input", () => {

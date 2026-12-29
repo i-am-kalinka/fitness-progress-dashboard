@@ -33,9 +33,7 @@ const kcalInput = document.getElementById("kcalInput");
 const gramsInput = document.getElementById("gramsInput");
 const calorieResult = document.getElementById("calorieResult");
 
-function calculateCalories(kcalPer100g, grams) {
-    return (kcalPer100g * grams) / 100;
-}
+import { calculateCalories } from "./nutritionUtils.js";
 
 function updatePreview() {
     const kcal = Number(kcalInput.value);
@@ -54,7 +52,7 @@ function updatePreview() {
     }
 
     const result = calculateCalories(kcal, grams);
-    calorieResult.textContent = result.toFixed(2);  // Returns a string
+    calorieResult.textContent = result;
 }
 
 kcalInput.addEventListener("input", updatePreview);
