@@ -94,7 +94,7 @@ app.get("/api/wholeFoods", async (req, res) => {
             SELECT id, name, energy_per_100g
             FROM foods
             WHERE name ILIKE $1
-        `, [`%${searchTerm}%`]);
+        `, [`${searchTerm}%`]);
     
         return res.status(200).json(result.rows);
 

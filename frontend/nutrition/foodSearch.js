@@ -11,6 +11,13 @@ const input = document.getElementById("searchInput");
 
 const quantity = document.getElementById("quantity");
 
+function validateInput(amount) {
+    return (
+        Number.isFinite(amount) &&
+        amount > 0
+    );
+}
+
 // Part of the modal dialog
 function updatePreview() {
     const grams = Number(quantity.value);
@@ -29,14 +36,6 @@ function updatePreview() {
 quantity.addEventListener("input", () => {
     updatePreview();
 });
-
-
-function validateInput(amount) {
-    return (
-        Number.isFinite(amount) &&
-        amount > 0
-    );
-}
 
 
 foodSearch.addEventListener("submit", async (event) => {
@@ -73,6 +72,7 @@ foodSearch.addEventListener("submit", async (event) => {
             const item = document.createElement("li");
             item.textContent = "No matching foods!";
             resultsList.appendChild(item);
+            return;
         }
     
         // Build a list dynamically
@@ -92,7 +92,6 @@ foodSearch.addEventListener("submit", async (event) => {
                 console.log(selectedFood);
 
                 foodName.textContent = result.name;
-                foodEnergy.textContent = result.energy_per_100g;
                 updatePreview();
 
                 // Access the object through a closure

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Foods Page</title>
+    <link rel="stylesheet" href="./logging.css">
 </head>
 <body>
     <div id="daily-total">
@@ -28,6 +29,27 @@
         <button id="addButton" type="button">Add</button>
     </div>
 
+
+    <div class="tabs">
+        <!-- Using custom data attributes to separate tab-switching logic from food-logging functionality -->
+        <button type="button" class="tab-button" data-target="foodSearchPanel">Food Search</button>
+        <button type="button" class="tab-button" data-target="manualEntryPanel">Manual Entry</button>
+    </div>
+
+    <div class="panels">
+        <section id="foodSearchPanel" class="tab-panel">
+            <h2>A</h2>
+            <p>a</p>
+        </section>
+
+        <section id="manualEntryPanel" class="tab-panel">
+            <h2>B</h2>
+            <p>b</p>
+        </section>
+    </div>
+
+
     <script type="module" src="./foods.js"></script>
+    <script type="module" src="./tabs.js"></script>
 </body>
 </html>

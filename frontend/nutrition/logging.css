@@ -1,0 +1,16 @@
+.hidden {
+    display: none;
+}
+
+.tabs button {
+    background-color: white;
+    color: gray;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+}
+
+.tabs button.active {
+    color: royalblue;
+    border-bottom: 3px solid royalblue;
+}
