@@ -5,6 +5,10 @@
 
 - Work on the retrieval of daily totals
 
+- After I change the tables, users can log calories without entering amount - consider that!
+
+- Let the user enter a portion of a recipe if he didn't finish everything?
+
 - Think about what is left to do for "nutrition" now, and what is for later
 
 - Move on to the next part of the app
