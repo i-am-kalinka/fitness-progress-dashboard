@@ -1,4 +1,6 @@
+import { validateInput } from "./nutritionUtils.js";
 import { calculateCalories } from "./nutritionUtils.js";
+
 
 // Shared state & DOM references
 let selectedFood = null;
@@ -13,17 +15,10 @@ const input = document.getElementById("searchInput");
 
 const quantity = document.getElementById("quantity");
 
-function validateInput(amount) {
-    return (
-        Number.isFinite(amount) &&
-        amount > 0
-    );
-}
-
 // Part of the modal dialog
 function updatePreview() {
     const grams = Number(quantity.value);
-    console.log(`Currently: ${grams}`);
+
     if (
         !validateInput(grams)
     ) {

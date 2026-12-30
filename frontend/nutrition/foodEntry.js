@@ -1,51 +1,51 @@
-const foodId = 1105314;
+// const foodId = 1105314;
 
-const url = `http://localhost:3000/api/foods/${foodId}`;
+// const url = `http://localhost:3000/api/foods/${foodId}`;
 
-try {
-    // By default, fetch() uses GET
-    const response = await fetch(url);
+// try {
+//     // By default, fetch() uses GET
+//     const response = await fetch(url);
     
-    if (!response.ok) {
-        throw new Error("Could not fetch food details");
-    }
+//     if (!response.ok) {
+//         throw new Error("Could not fetch food details");
+//     }
 
-    const foodFacts = await response.json();
+//     const foodFacts = await response.json();
 
-    console.log(foodFacts);
+//     console.log(foodFacts);
     
-} catch (err) {
-    console.error(err);
-}
+// } catch (err) {
+//     console.error(err);
+// }
 
 // To see if the backend worked:
 // http://localhost:3000/api/foods/1105314
 
 
 
+// Frontend display
 
-// Calorie Calculator
+import { validateInput } from "./nutritionUtils.js";
+import { calculateCalories } from "./nutritionUtils.js";
 
-
-// Frontend Display
+// >>Maybe add an optional input field for the food name later.
 
 const kcalInput = document.getElementById("kcalInput");
 const gramsInput = document.getElementById("gramsInput");
 const calorieResult = document.getElementById("calorieResult");
 
-import { calculateCalories } from "./nutritionUtils.js";
+// Initialize empty input
+kcalInput.value = "";
+gramsInput.value = "";
+// >>Should I also reset these when switching tabs?
 
 function updatePreview() {
     const kcal = Number(kcalInput.value);
     const grams = Number(gramsInput.value);  // Returns NaN for e.g. words
 
     if (
-        kcalInput.value === "" ||
-        gramsInput.value === "" ||
-        !Number.isFinite(kcal) ||  // Is false for NaN, -Inf, and +Inf
-        !Number.isFinite(grams) ||
-        kcal < 0 ||
-        grams <= 0
+        !validateInput(kcal) ||
+        !validateInput(grams)
     ) {
         calorieResult.textContent = "--";
         return;   // Early return
@@ -58,11 +58,10 @@ function updatePreview() {
 kcalInput.addEventListener("input", updatePreview);
 gramsInput.addEventListener("input", updatePreview);
 
-
 const totalCalories = document.getElementById("totalCalories");
 
 
-// Backend Communication
+// Backend communication
 
 const addButton = document.getElementById("addButton");
 
@@ -72,7 +71,7 @@ addButton.addEventListener("click", async () => {
         Number(gramsInput.value)
     )
 
-    const url = "http://localhost:3000/api/calories";
+    const url = "http://localhost:3000/api/food_entries";
 
     try {
         const response = await fetch(url, {
@@ -80,7 +79,7 @@ addButton.addEventListener("click", async () => {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ calories })
+            body: JSON.stringify(calories)
         });
         
         if (!response.ok) {
@@ -146,7 +145,7 @@ SECOND VERSION
 
 /*
 THIRD VERSION
-- Keep everything from V2, make is "prettier".
+- Keep everything from V2, make it "prettier".
 - Add a functionality to create Meals, i.e. compositions of multiple foods.
     - The calories (nutrients) of a whole recipe can be added this way.
 */
