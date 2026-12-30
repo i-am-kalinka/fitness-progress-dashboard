@@ -10,11 +10,6 @@ CREATE TABLE foods (
     fibre_per_100g NUMERIC CHECK (fibre_per_100g >= 0)
 );
 
-CREATE TABLE recipes (
-    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-
-);
-
 
 CREATE TABLE food_entries (
     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -36,4 +31,25 @@ CREATE TABLE food_entries (
 
     CONSTRAINT food_entries_single_source
         CHECK (food_id IS NULL OR recipe_id IS NULL)
+);
+
+
+CREATE TABLE recipes (
+    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name
+    -- description?
+
+);
+
+-- let the user enter a portion of a recipe if he didn't finish everything?
+
+
+CREATE TABLE recipe_ingredients (
+    -- id?
+
+    -- recipe_id FK
+    -- foods_id FK
+    -- amount_g
+
+    -- this is a junction table to resolve a n:m relationship ?
 );
