@@ -16,6 +16,7 @@
         <!-- Using custom data attributes to separate tab-switching logic from food-logging functionality -->
         <button type="button" class="tab-button" data-target="foodSearchPanel">Food Search</button>
         <button type="button" class="tab-button" data-target="manualEntryPanel">Manual Entry</button>
+        <button type="button" class="tab-button" data-target="recipePanel">Recipes</button>
     </div>
 
     <div class="panels">
@@ -70,11 +71,18 @@
                 <button id="addButton" type="button">Add</button>
             </div>
         </section>
+
+        <section id="recipePanel" class="tab-panel">
+            <h2>C</h2>
+            <p>c</p>
+            <p>Coming soon!</p>
+        </section>
     </div>
 
     <script type="module" src="./dailyTotal.js"></script>
     <script type="module" src="./tabs.js"></script>
     <script type="module" src="./foodSearch.js"></script>
     <script type="module" src="./foodEntry.js"></script>
+    <script type="module" src="./recipes.js"></script>
 </body>
 </html>

@@ -1,8 +1,7 @@
-- Add a tab for recipes, maybe leave it there for now and work later on that feature
-- Let the user enter a portion of a recipe if he didn't finish everything?
+- Finish FE/BE communication for manual logging
+- After I change the tables, users can log calories without entering amount - consider that!
 
 - Work on the retrieval of daily totals
-- After I change the tables, users can log calories without entering amount - consider that!
 
 - Think about what is left to do for "nutrition" now, and what is for later
 

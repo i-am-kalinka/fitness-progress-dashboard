@@ -87,6 +87,57 @@ app.post("/api/foodEntries", async (req, res) => {
     }
 });
 
+// For now, separate endpoints for calorie logging
+// Later I could combine them, and have separate handler functions instead
+
+app.post("/api/foodEntries2", async (req, res) => {
+
+    console.log("POST route2 reached");
+    console.log("Request body:", req.body);
+
+    /*
+    request body example:
+    {
+        "energy_per_100g": 93,
+        "amount_grams": 110
+    }
+    */
+
+    const kcal = req.body?.energy_per_100g;
+    const grams = req.body?.amount_grams;
+
+    if (
+        !isPositiveInteger(kcal) ||
+        !isPositiveInteger(grams)
+    ) {
+        return res.status(400).json({
+            error: "Invalid input"
+        }); 
+    }
+
+    const calories = kcal * grams / 100;
+
+    try {
+        const newEntry = await pool.query(`
+            INSERT INTO food_entries (amount_grams, calories)
+            VALUES ($1, $2)
+            RETURNING *
+        `, [grams, calories]);
+
+        // Temp
+        console.log(newEntry.rows[0]);
+
+        return res.status(201).json(newEntry.rows[0]);
+
+    } catch(err) {
+        console.log(err);
+
+        return res.status(500).json({ 
+            error: "Internal server error"
+        });
+    }
+});
+
 
 // 
 app.get("/api/wholeFoods", async (req, res) => {
