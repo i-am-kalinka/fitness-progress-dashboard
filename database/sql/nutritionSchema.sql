@@ -47,7 +47,7 @@ CREATE TABLE food_entries (
 
     -- Store calories at the time of logging so that later
     -- changes to nutritional data do not affect past entries.
-    calories NUMERIC NOT NULL CHECK (calories >= 0),
+    calories NUMERIC(10, 2) NOT NULL CHECK (calories >= 0),
 
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
