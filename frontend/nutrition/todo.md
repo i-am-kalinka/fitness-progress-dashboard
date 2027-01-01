@@ -1,5 +1,5 @@
-- Finish FE/BE communication for manual logging
-- After I change the tables, users can log calories without entering amount - consider that!
+- Finish FE/BE communication for manual logging [DONE]
+- After I change the tables, users can log calories without entering amount - consider that! [TO-DO!!!]
 
 - Work on the retrieval of daily totals
 

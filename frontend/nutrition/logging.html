@@ -14,13 +14,13 @@
 
     <div class="tabs">
         <!-- Using custom data attributes to separate tab-switching logic from food-logging functionality -->
-        <button type="button" class="tab-button" data-target="foodSearchPanel">Food Search</button>
-        <button type="button" class="tab-button" data-target="manualEntryPanel">Manual Entry</button>
-        <button type="button" class="tab-button" data-target="recipePanel">Recipes</button>
+        <button type="button" class="tab-button-main" data-target="foodSearchPanel">Food Search</button>
+        <button type="button" class="tab-button-main" data-target="manualEntryPanel">Manual Entry</button>
+        <button type="button" class="tab-button-main" data-target="recipePanel">Recipes</button>
     </div>
 
     <div class="panels">
-        <section id="foodSearchPanel" class="tab-panel">
+        <section id="foodSearchPanel" class="tab-panel-main">
             <h2>A</h2>
             <p>a</p>
             <form id="foodSearch">
@@ -49,30 +49,44 @@
             </dialog>
         </section>
 
-        <section id="manualEntryPanel" class="tab-panel">
+        <section id="manualEntryPanel" class="tab-panel-main">
             <h2>B</h2>
             <p>b</p>
 
-            <div class="calculator-input">
-                <div class="input-group">
-                    <label for="kcalInput">Calories (per 100g):</label>
-                    <input id="kcalInput" type="number" min="0" step="any" required>
-                </div>
-
-                <div class="input-group">
-                    <label for="gramsInput">Amount (g):</label>
-                    <input id="gramsInput" type="number" min="0.1" step="any" required>
-                </div>
+            <div id="nestedTabs" class="tabs">
+                <button type="button" class="tab-button-nested" data-target="calculatedInputPanel">Calculate by Weight</button>
+                <button type="button" class="tab-button-nested" data-target="directInputPanel">Total Calories</button>
             </div>
 
-            <div class="calculator-output">
-                <p>Total Calories: <span id="calorieResult">--</span> </p>
+            <div class="panels">
+                <section id="calculatedInputPanel" class="tab-panel-nested">
+                    <div class="calculator-input">
+                        <div class="input-group">
+                            <label for="kcalInput">Calories (per 100g):</label>
+                            <input id="kcalInput" type="number" min="0" step="any" required>
+                        </div>
 
-                <button id="addButton" type="button">Add</button>
+                        <div class="input-group">
+                            <label for="gramsInput">Amount (g):</label>
+                            <input id="gramsInput" type="number" min="0.1" step="any" required>
+                        </div>
+                    </div>
+
+                    <div class="calculator-output">
+                        <p>Total Calories: <span id="calorieResult">--</span> </p>
+                        <button id="addButton" type="button">Add</button>
+                    </div>
+                </section>
+
+                <section id="directInputPanel" class="tab-panel-nested">
+                    <div>
+
+                    </div>
+                </section>
             </div>
         </section>
 
-        <section id="recipePanel" class="tab-panel">
+        <section id="recipePanel" class="tab-panel-main">
             <h2>C</h2>
             <p>c</p>
             <p>Coming soon!</p>
