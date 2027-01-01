@@ -1,5 +1,6 @@
 - Finish FE/BE communication for manual logging [DONE]
 - After I change the tables, users can log calories without entering amount - consider that! [TO-DO!!!]
+    - One ADD button with mode dependent submission logic
 
 - Work on the retrieval of daily totals
 

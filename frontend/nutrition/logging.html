@@ -60,30 +60,32 @@
 
             <div class="panels">
                 <section id="calculatedInputPanel" class="tab-panel-nested">
-                    <div class="calculator-input">
-                        <div class="input-group">
-                            <label for="kcalInput">Calories (per 100g):</label>
-                            <input id="kcalInput" type="number" min="0" step="any" required>
-                        </div>
 
-                        <div class="input-group">
-                            <label for="gramsInput">Amount (g):</label>
-                            <input id="gramsInput" type="number" min="0.1" step="any" required>
-                        </div>
+                    <div class="input-group">
+                        <label for="kcalInput">Calories (per 100g):</label>
+                        <input id="kcalInput" type="number" min="0" step="any" required>
                     </div>
 
-                    <div class="calculator-output">
-                        <p>Total Calories: <span id="calorieResult">--</span> </p>
-                        <button id="addButton" type="button">Add</button>
+                    <div class="input-group">
+                        <label for="gramsInput">Amount (g):</label>
+                        <input id="gramsInput" type="number" min="0.1" step="any" required>
                     </div>
+
+                    <p>Total Calories: <span id="calorieResult">--</span> </p>
+
                 </section>
 
                 <section id="directInputPanel" class="tab-panel-nested">
-                    <div>
-
+                    <div class="input-group">
+                        <label for="calorieInput">Calories:</label>
+                        <input id="calorieInput" type="number" min="0" step="any" required>
                     </div>
                 </section>
             </div>
+
+            <button id="addButton" type="button">Add</button>
+            <p id="entryError" role="alert"></p>
+
         </section>
 
         <section id="recipePanel" class="tab-panel-main">

@@ -25,7 +25,8 @@
 
 // Frontend display
 
-import { validateInput } from "./nutritionUtils.js";
+import { isPositiveNumber } from "./nutritionUtils.js";
+import { isNonNegativeNumber } from "./nutritionUtils.js";
 import { calculateCalories } from "./nutritionUtils.js";
 
 // >>Maybe add an optional input field for the food name later.
@@ -34,18 +35,21 @@ const kcalInput = document.getElementById("kcalInput");
 const gramsInput = document.getElementById("gramsInput");
 const calorieResult = document.getElementById("calorieResult");
 
+const calorieInput = document.getElementById("calorieInput");
+
 // Initialize empty input
 kcalInput.value = "";
 gramsInput.value = "";
+calorieInput.value = "";
 // >>Should I also reset these when switching tabs?
 
 function updatePreview() {
-    const kcal = Number(kcalInput.value);
-    const grams = Number(gramsInput.value);  // Returns NaN for e.g. words
+    const kcal = kcalInput.valueAsNumber;  // Returns NaN for empty input
+    const grams = gramsInput.valueAsNumber;
 
     if (
-        !validateInput(kcal) ||
-        !validateInput(grams)
+        !isPositiveNumber(kcal) ||
+        !isNonNegativeNumber(grams)
     ) {
         calorieResult.textContent = "--";
         return;   // Early return
@@ -62,33 +66,58 @@ gramsInput.addEventListener("input", updatePreview);
 // Backend communication
 
 const addButton = document.getElementById("addButton");
+const entryError = document.getElementById("entryError");
 
 addButton.addEventListener("click", async () => {
 
-    const calorieInfo = Number(kcalInput.value);
-    const grams = Number(gramsInput.value);
+    const calorieInfo = kcalInput.valueAsNumber;
+    const grams = gramsInput.valueAsNumber;
+    const calories = calorieInput.valueAsNumber;
+
+    // Validation
+    if (
+        !isPositiveNumber(kcalInput) ||
+        !isNonNegativeNumber(gramsInput) ||
+        !isPositiveNumber(calorieInput)
+    ) {
+        entryError.textContent = "Please enter a valid quantity.";
+        return;
+    }
+
+    // Differentiate between calculated and direct input
+    const activeButton = document.querySelector(".tab-button-nested.active");
+    let reqBody;
+    if (
+        activeButton.dataset.target === "calculatedInputPanel"
+    ) {
+        reqBody = {
+            "energy_per_100g": calorieInfo,
+            "amount_grams": grams
+        };
+    } else if (
+        activeButton.dataset.target === "directInputPanel"
+    ) {
+        reqBody = {
+            "calories": calories
+        };
+    }
 
     const url = "http://localhost:3000/api/foodEntries2";
-
     try {
         const response = await fetch(url, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({
-                "energy_per_100g": calorieInfo,
-                "amount_grams": grams
-            })
+            body: JSON.stringify(reqBody)
         });
-        
         if (!response.ok) {
             throw new Error("Could not save calories");
         }
-
         const savedEntry = await response.json();
-        
+
         // Here temporary for trouble shooting
+        console.log(`Saved: ${savedEntry.calories}`);
         console.log(`Saved the entry at: ${savedEntry.created_at}`);
 
     } catch (err) {
