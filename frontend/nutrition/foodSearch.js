@@ -1,4 +1,4 @@
-import { isNonNegativeNumber } from "./nutritionUtils.js";
+import { isPositiveNumber } from "./nutritionUtils.js";
 import { calculateCalories } from "./nutritionUtils.js";
 
 
@@ -20,7 +20,7 @@ function updatePreview() {
     const grams = Number(quantity.value);
 
     if (
-        !isNonNegativeNumber(grams)
+        !isPositiveNumber(grams)
     ) {
         foodEnergy.textContent = "--";
         return;
@@ -114,7 +114,7 @@ confirmButton.addEventListener("click", async () => {
     const grams = Number(quantity.value);
 
     if (
-        !isNonNegativeNumber(grams)
+        !isPositiveNumber(grams)
     ) {
         console.log("This input is not accepted!");
         return;

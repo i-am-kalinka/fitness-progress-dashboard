@@ -48,8 +48,8 @@ function updatePreview() {
     const grams = gramsInput.valueAsNumber;
 
     if (
-        !isPositiveNumber(kcal) ||
-        !isNonNegativeNumber(grams)
+        !isNonNegativeNumber(kcal) ||
+        !isPositiveNumber(grams)
     ) {
         calorieResult.textContent = "--";
         return;   // Early return
@@ -70,26 +70,21 @@ const entryError = document.getElementById("entryError");
 
 addButton.addEventListener("click", async () => {
 
-    const calorieInfo = kcalInput.valueAsNumber;
-    const grams = gramsInput.valueAsNumber;
-    const calories = calorieInput.valueAsNumber;
-
-    // Validation
-    if (
-        !isPositiveNumber(kcalInput) ||
-        !isNonNegativeNumber(gramsInput) ||
-        !isPositiveNumber(calorieInput)
-    ) {
-        entryError.textContent = "Please enter a valid quantity.";
-        return;
-    }
-
     // Differentiate between calculated and direct input
     const activeButton = document.querySelector(".tab-button-nested.active");
     let reqBody;
     if (
         activeButton.dataset.target === "calculatedInputPanel"
     ) {
+        const calorieInfo = kcalInput.valueAsNumber;
+        const grams = gramsInput.valueAsNumber;
+        if (
+            !isNonNegativeNumber(calorieInfo) ||
+            !isPositiveNumber(grams)
+        ) {
+            entryError.textContent = "Please enter valid quantities.";
+            return;
+        }
         reqBody = {
             "energy_per_100g": calorieInfo,
             "amount_grams": grams
@@ -97,6 +92,13 @@ addButton.addEventListener("click", async () => {
     } else if (
         activeButton.dataset.target === "directInputPanel"
     ) {
+        const calories = kcalInput.valueAsNumber;
+        if (
+            !isNonNegativeNumber(calories)
+        ) {
+            entryError.textContent = "Please enter a valid quantity.";
+            return;
+        }
         reqBody = {
             "calories": calories
         };
@@ -119,6 +121,8 @@ addButton.addEventListener("click", async () => {
         // Here temporary for trouble shooting
         console.log(`Saved: ${savedEntry.calories}`);
         console.log(`Saved the entry at: ${savedEntry.created_at}`);
+
+        
 
     } catch (err) {
         console.error(err);

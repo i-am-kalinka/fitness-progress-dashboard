@@ -29,8 +29,9 @@ console.log(`Input: 0 || Expected: false | Actual: ${isPositiveNumber( 0 )}`);
 
 
 export function calculateCalories(kcalPer100g, grams) {
-    const result = (kcalPer100g * grams) / 100;
-    const roundedResult = result.toFixed(2);  // Returns a string
+    const product = (kcalPer100g * grams) / 100;
+    const roundedProduct = product.toFixed(2);  // Returns a string
+    const result = Number(roundedProduct);
     
-    return roundedResult;
+    return result;
 }
